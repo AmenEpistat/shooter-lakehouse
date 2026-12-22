@@ -1,0 +1,9 @@
+Snapshot ID 4471606023052166083
+ historic_events
+-----------------
+               0
+(1 row)
+ current_events
+----------------
+      186469126
+(1 row)

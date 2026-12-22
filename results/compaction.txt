@@ -1,0 +1,16 @@
+  rows   | files |     checksum
+---------+-------+------------------
+ 3149510 |    13 | BDDE6CEEA928A205
+(1 row)
+  rows   | files |     checksum
+---------+-------+------------------
+ 3149510 |     1 | BDDE6CEEA928A205
+(1 row)
+ manifests
+-----------
+         1
+(1 row)
+ manifests
+-----------
+         1
+(1 row)

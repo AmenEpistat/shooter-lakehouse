@@ -1,0 +1,48 @@
+       Table
+--------------------
+ agg_metrics_daily
+ agg_user_daily
+ dim_users
+ fact_events
+ fact_match_players
+ fact_matches
+ fact_payments
+ fact_sessions
+(8 rows)
+ file_count | event_count |       gb
+------------+-------------+----------------
+        798 |   186469126 | 9.986000000000
+(1 row)
+ invalid_sessions
+------------------
+                0
+(1 row)
+ duplicate_pairs
+-----------------
+               0
+(1 row)
+ invalid_payments
+------------------
+                0
+(1 row)
+      event_id       |          event_ts          | user_id |  session_id  | event_name  | app_version | platform |                                                                  props
+---------------------+----------------------------+---------+--------------+-------------+-------------+----------+------------------------------------------------------------------------------------------------------------------------------------------
+ e046-000002-0000000 | 2026-09-16 12:31:50.849913 |   69594 | s046-0007399 | aim_update  | 1.2.0       | mobile   | {trace_id=3b7b5c3fdea710795e50a368bf631bf1, rtt_ms=195, server_slot=636, client_tick=114648, fps=99, position_xy=132.91,-60.24, detail=}
+ e046-000002-0000001 | 2026-09-16 11:02:42.944435 |   83721 | s046-0008856 | aim_update  | 1.2.0       | ps       | {trace_id=1699f2dbeaae7ea631c8484b87057680, rtt_ms=162, server_slot=624, client_tick=9776, fps=129, position_xy=-26.20,-76.06, detail=}
+ e046-000002-0000002 | 2026-09-16 21:26:25.303387 |   93078 | s046-0013748 | player_move | 1.2.0       | pc       | {trace_id=35e6d5373d022d4fbcb00fd510010674, rtt_ms=119, server_slot=103, client_tick=95116, fps=240, position_xy=-4.92,-116.40, detail=}
+ e046-000002-0000003 | 2026-09-16 13:07:07.072928 |   87252 | s046-0009226 | player_move | 1.2.0       | pc       | {trace_id=b4c2238218300e274be581463d6e8206, rtt_ms=129, server_slot=794, client_tick=25623, fps=30, position_xy=36.69,-23.91, detail=}
+ e046-000002-0000004 | 2026-09-16 14:06:48.850028 |   93865 | s046-0009965 | player_move | 1.2.0       | mobile   | {trace_id=57e37d8cdeacfa2b9e4a9c8a9a932da0, rtt_ms=14, server_slot=457, client_tick=24530, fps=56, position_xy=149.50,-57.20, detail=}
+(5 rows)
+        committed_at         |     snapshot_id     | operation
+-----------------------------+---------------------+-----------
+ 2026-12-21 19:07:26.944 UTC | 2742999389883404521 | append
+ 2026-12-21 19:07:25.318 UTC | 7391047384642918593 | append
+ 2026-12-21 19:07:23.193 UTC | 8500389624599760539 | append
+ 2026-12-21 19:07:21.016 UTC | 5316595692700855953 | append
+ 2026-12-21 19:07:18.856 UTC | 1839705344848123950 | append
+ 2026-12-21 19:07:16.866 UTC | 1628878661583792921 | append
+ 2026-12-21 19:07:14.663 UTC | 1677963074903122921 | append
+ 2026-12-21 19:07:12.425 UTC | 2531934048040116381 | append
+ 2026-12-21 19:07:10.260 UTC |  311823167389194915 | append
+ 2026-12-21 19:07:08.112 UTC | 3439112831232493081 | append
+(10 rows)

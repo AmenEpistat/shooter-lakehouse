@@ -1,0 +1,201 @@
+                                                                                                      Query Plan
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 477
+ Queued: 2.09ms, Analysis: 73.18ms, Planning: 550.43ms, Execution: 4.63s
+ Fragment 1 [HASH]
+     CPU: 1.24s, Scheduled: 4.61s, Blocked 1.08m (Input: 19.78s, Output: 0.00ns), Input: 1876144 rows (70.13MB); per task: avg.: 1876144.00 std.dev.: 0.00, Output: 861749 rows (56.69MB)
+     Peak Memory: 100.69MB, Tasks count: 1; per task: max: 102.18MB
+     Output layout: [gid, user_id, expr_1, expr_25, expr_26, expr_27, expr_28, expr_29, expr_30]
+     Output partitioning: SINGLE []
+     Project[]
+     │   Layout: [gid:date, user_id:bigint, expr_1:bigint, expr_25:integer, expr_26:integer, expr_27:integer, expr_28:integer, expr_29:integer, expr_30:decimal(12,2)]
+     │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}
+     │   CPU: 129.00ms (5.48%), Scheduled: 424.00ms (4.02%), Blocked: 0.00ns (0.00%), Output: 861749 rows (56.69MB)
+     │   Input avg.: 215437.25 rows, Input std.dev.: 0.08%
+     │   expr_25 := CAST(count AS integer)
+     │   expr_26 := CAST(COALESCE(count_15, bigint '0') AS integer)
+     │   expr_27 := CAST(COALESCE(sum_16, bigint '0') AS integer)
+     │   expr_28 := CAST(COALESCE(sum_17, bigint '0') AS integer)
+     │   expr_29 := CAST(COALESCE(count_if, bigint '0') AS integer)
+     │   expr_30 := CAST(COALESCE(sum_24, decimal(38,2) '0.00') AS decimal(12,2))
+     └─ LeftJoin[criteria = (user_id = user_id_18) AND (gid = gid_23), distribution = PARTITIONED]
+        │   Layout: [gid:date, user_id:bigint, count:bigint, expr_1:bigint, count_15:bigint, sum_16:bigint, sum_17:bigint, count_if:bigint, sum_24:decimal(38,2)]
+        │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}
+        │   CPU: 118.00ms (5.02%), Scheduled: 438.00ms (4.16%), Blocked: 8.58s (13.91%), Output: 861749 rows (82.98MB)
+        │   Left (probe) Input avg.: 215437.25 rows, Input std.dev.: 0.08%
+        │   Right (build) Input avg.: 4836.75 rows, Input std.dev.: 1.49%
+        │   Distribution: PARTITIONED
+        ├─ LeftJoin[criteria = (user_id = user_id_7) AND (gid = gid_14), distribution = PARTITIONED]
+        │  │   Layout: [gid:date, user_id:bigint, count:bigint, expr_1:bigint, count_15:bigint, sum_16:bigint, sum_17:bigint, count_if:bigint]
+        │  │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}
+        │  │   CPU: 342.00ms (14.54%), Scheduled: 1.20s (11.39%), Blocked: 10.94s (17.73%), Output: 861749 rows (69.01MB)
+        │  │   Left (probe) Input avg.: 215437.25 rows, Input std.dev.: 0.08%
+        │  │   Right (build) Input avg.: 220028.25 rows, Input std.dev.: 0.09%
+        │  │   Distribution: PARTITIONED
+        │  ├─ InnerJoin[criteria = (user_id = user_id_2), distribution = REPLICATED]
+        │  │  │   Layout: [gid:date, user_id:bigint, count:bigint, expr_1:bigint]
+        │  │  │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}
+        │  │  │   CPU: 212.00ms (9.01%), Scheduled: 985.00ms (9.35%), Blocked: 3.29s (5.33%), Output: 861749 rows (39.42MB)
+        │  │  │   Left (probe) Input avg.: 219757.25 rows, Input std.dev.: 0.09%
+        │  │  │   Right (build) Input avg.: 97655.00 rows, Input std.dev.: 0.00%
+        │  │  │   Distribution: REPLICATED
+        │  │  │   dynamicFilterAssignments = {user_id_2 -> #df_1391}
+        │  │  ├─ Project[]
+        │  │  │  │   Layout: [gid:date, user_id:bigint, count:bigint, expr_1:bigint]
+        │  │  │  │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}
+        │  │  │  │   CPU: 15.00ms (0.64%), Scheduled: 59.00ms (0.56%), Blocked: 0.00ns (0.00%), Output: 879029 rows (26.83MB)
+        │  │  │  │   Input avg.: 219757.25 rows, Input std.dev.: 0.09%
+        │  │  │  │   expr_1 := COALESCE(sum, bigint '0')
+        │  │  │  └─ Aggregate[type = FINAL, keys = [user_id, gid]]
+        │  │  │     │   Layout: [user_id:bigint, gid:date, count:bigint, sum:bigint]
+        │  │  │     │   Estimates: {rows: ? (?), cpu: 35.27M, memory: ?, network: 0B}
+        │  │  │     │   CPU: 102.00ms (4.34%), Scheduled: 201.00ms (1.91%), Blocked: 0.00ns (0.00%), Output: 879029 rows (26.83MB)
+        │  │  │     │   Input avg.: 219757.25 rows, Input std.dev.: 0.09%
+        │  │  │     │   count := count(count_31)
+        │  │  │     │   sum := sum(sum_32)
+        │  │  │     └─ LocalExchange[partitioning = HASH, arguments = [user_id::bigint, gid::date]]
+        │  │  │        │   Layout: [user_id:bigint, gid:date, count_31:bigint, sum_32:bigint]
+        │  │  │        │   Estimates: {rows: 1155854 (35.27MB), cpu: 35.27M, memory: 0B, network: 0B}
+        │  │  │        │   CPU: 31.00ms (1.32%), Scheduled: 93.00ms (0.88%), Blocked: 12.37s (20.05%), Output: 879029 rows (26.83MB)
+        │  │  │        │   Input avg.: 219757.25 rows, Input std.dev.: 19.67%
+        │  │  │        └─ RemoteSource[sourceFragmentIds = [2]]
+        │  │  │               Layout: [user_id:bigint, gid:date, count_31:bigint, sum_32:bigint]
+        │  │  │               CPU: 3.00ms (0.13%), Scheduled: 8.00ms (0.08%), Blocked: 12.45s (20.18%), Output: 879029 rows (26.83MB)
+        │  │  │               Input avg.: 219757.25 rows, Input std.dev.: 19.67%
+        │  │  └─ LocalExchange[partitioning = SINGLE]
+        │  │     │   Layout: [user_id_2:bigint]
+        │  │     │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}
+        │  │     │   CPU: 0.00ns (0.00%), Scheduled: 1.00ms (0.01%), Blocked: 34.00ms (0.06%), Output: 97655 rows (858.30kB)
+        │  │     │   Input avg.: 24413.75 rows, Input std.dev.: 173.21%
+        │  │     └─ RemoteSource[sourceFragmentIds = [3]]
+        │  │            Layout: [user_id_2:bigint]
+        │  │            CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 167.00ms (0.27%), Output: 97655 rows (858.30kB)
+        │  │            Input avg.: 24413.75 rows, Input std.dev.: 173.21%
+        │  └─ Aggregate[type = FINAL, keys = [user_id_7, gid_14]]
+        │     │   Layout: [user_id_7:bigint, gid_14:date, count_15:bigint, sum_16:bigint, sum_17:bigint, count_if:bigint]
+        │     │   Estimates: {rows: ? (?), cpu: 54.85M, memory: ?, network: 0B}
+        │     │   CPU: 223.00ms (9.48%), Scheduled: 979.00ms (9.29%), Blocked: 0.00ns (0.00%), Output: 880113 rows (41.97MB)
+        │     │   Input avg.: 220028.25 rows, Input std.dev.: 0.09%
+        │     │   count_15 := count(count_33)
+        │     │   sum_16 := sum(sum_34)
+        │     │   sum_17 := sum(sum_35)
+        │     │   count_if := count_if(count_if_36)
+        │     └─ LocalExchange[partitioning = HASH, arguments = [user_id_7::bigint, gid_14::date]]
+        │        │   Layout: [user_id_7:bigint, gid_14:date, count_33:bigint, sum_34:bigint, sum_35:bigint, count_if_36:bigint]
+        │        │   Estimates: {rows: 1150260 (54.85MB), cpu: 54.85M, memory: 0B, network: 0B}
+        │        │   CPU: 36.00ms (1.53%), Scheduled: 137.00ms (1.30%), Blocked: 2.85s (4.62%), Output: 880113 rows (41.97MB)
+        │        │   Input avg.: 220028.25 rows, Input std.dev.: 32.46%
+        │        └─ RemoteSource[sourceFragmentIds = [4]]
+        │               Layout: [user_id_7:bigint, gid_14:date, count_33:bigint, sum_34:bigint, sum_35:bigint, count_if_36:bigint]
+        │               CPU: 5.00ms (0.21%), Scheduled: 32.00ms (0.30%), Blocked: 3.30s (5.35%), Output: 880113 rows (41.97MB)
+        │               Input avg.: 220028.25 rows, Input std.dev.: 32.46%
+        └─ Aggregate[type = FINAL, keys = [user_id_18, gid_23]]
+           │   Layout: [user_id_18:bigint, gid_23:date, sum_24:decimal(38,2)]
+           │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}
+           │   CPU: 15.00ms (0.64%), Scheduled: 42.00ms (0.40%), Blocked: 0.00ns (0.00%), Output: 19347 rows (585.70kB)
+           │   Input avg.: 4836.75 rows, Input std.dev.: 1.49%
+           │   sum_24 := sum(sum_37)
+           └─ LocalExchange[partitioning = HASH, arguments = [user_id_18::bigint, gid_23::date]]
+              │   Layout: [user_id_18:bigint, gid_23:date, sum_37:varbinary]
+              │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}
+              │   CPU: 1.00ms (0.04%), Scheduled: 1.00ms (0.01%), Blocked: 3.85s (6.24%), Output: 19347 rows (510.13kB)
+              │   Input avg.: 4836.75 rows, Input std.dev.: 173.21%
+              └─ RemoteSource[sourceFragmentIds = [5]]
+                     Layout: [user_id_18:bigint, gid_23:date, sum_37:varbinary]
+                     CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 3.87s (6.27%), Output: 19347 rows (510.13kB)
+                     Input avg.: 4836.75 rows, Input std.dev.: 173.21%
+
+ Fragment 2 [SOURCE]
+     CPU: 418.49ms, Scheduled: 2.03s, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 1155854 rows (29.76MB); per task: avg.: 1155854.00 std.dev.: 0.00, Output: 879029 rows (26.83MB)
+     Peak Memory: 12.55MB, Tasks count: 1; per task: max: 12.55MB
+     Output layout: [user_id, gid, count_31, sum_32]
+     Output partitioning: HASH [user_id, gid]
+     Aggregate[type = PARTIAL, keys = [user_id, gid]]
+     │   Layout: [user_id:bigint, gid:date, count_31:bigint, sum_32:bigint]
+     │   Estimates: {rows: 1155854 (35.27MB), cpu: ?, memory: ?, network: ?}
+     │   CPU: 133.00ms (5.65%), Scheduled: 683.00ms (6.48%), Blocked: 0.00ns (0.00%), Output: 879029 rows (26.83MB)
+     │   Input avg.: 12794.99 rows, Input std.dev.: 37.59%
+     │   count_31 := count(*)
+     │   sum_32 := sum(expr)
+     └─ ScanFilterProject[table = lake:shooter.fact_sessions$data@6009003536181821270, dynamicFilters = {user_id = #df_1391}]
+            Layout: [expr:bigint, user_id:bigint, gid:date]
+            Estimates: {rows: 1155854 (25.35MB), cpu: 29.76M, memory: 0B, network: 0B}/{rows: 1155854 (25.35MB), cpu: 29.76M, memory: 0B, network: 0B}/{rows: 1155854 (25.35MB), cpu: 25.35M, memory: 0B, network: 0B}
+            CPU: 283.00ms (12.03%), Scheduled: 1.35s (12.81%), Blocked: 0.00ns (0.00%), Output: 1151549 rows (25.26MB)
+            Input avg.: 12842.82 rows, Input std.dev.: 37.48%
+            expr := date_diff(varchar(6) 'second', started_at, ended_at)
+            gid := CAST(started_at AS date)
+            started_at := 3:started_at:timestamp(6)
+            user_id := 2:user_id:bigint
+            ended_at := 4:ended_at:timestamp(6)
+            Input: 1155854 rows (29.76MB), Filtered: 0.37%, Physical input: 12.51MB, Physical input time: 4.74ms, Splits: 90, Splits generation wait time: 2345.60ms
+            Dynamic filters:
+                - df_1391, [ SortedRangeSet[type=bigint, ranges=97655, {[1], ..., [100000]}] ], collection time=801.09ms
+
+ Fragment 3 [SOURCE]
+     CPU: 15.61ms, Scheduled: 38.78ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 100000 rows (1.24MB); per task: avg.: 100000.00 std.dev.: 0.00, Output: 97655 rows (858.30kB)
+     Peak Memory: 1.01MB, Tasks count: 1; per task: max: 1.01MB
+     Output layout: [user_id_2]
+     Output partitioning: BROADCAST []
+     ScanFilterProject[table = lake:shooter.dim_users$data@8674156643488219939, filterPredicate = ((is_bot = boolean 'false') AND (is_test = boolean 'false'))]
+         Layout: [user_id_2:bigint]
+         Estimates: {rows: 100000 (878.91kB), cpu: 1.24M, memory: 0B, network: 0B}/{rows: ? (?), cpu: 1.24M, memory: 0B, network: 0B}/{rows: ? (?), cpu: ?, memory: 0B, network: 0B}
+         CPU: 16.00ms (0.68%), Scheduled: 38.00ms (0.36%), Blocked: 0.00ns (0.00%), Output: 97655 rows (858.30kB)
+         Input avg.: 100000.00 rows, Input std.dev.: 0.00%
+         user_id_2 := 1:user_id:bigint
+         is_test := 8:is_test:boolean
+         is_bot := 7:is_bot:boolean
+         Input: 100000 rows (1.24MB), Filtered: 2.35%, Physical input: 1.23MB, Physical input time: 11.19ms, Splits: 1, Splits generation wait time: 12.80ms
+
+ Fragment 4 [SOURCE]
+     CPU: 553.52ms, Scheduled: 3.40s, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 1150260 rows (32.91MB); per task: avg.: 1150260.00 std.dev.: 0.00, Output: 880113 rows (41.97MB)
+     Peak Memory: 13.00MB, Tasks count: 1; per task: max: 20.58MB
+     Output layout: [user_id_7, gid_14, count_33, sum_34, sum_35, count_if_36]
+     Output partitioning: HASH [user_id_7, gid_14]
+     Aggregate[type = PARTIAL, keys = [user_id_7, gid_14]]
+     │   Layout: [user_id_7:bigint, gid_14:date, count_33:bigint, sum_34:bigint, sum_35:bigint, count_if_36:bigint]
+     │   Estimates: {rows: 1150260 (54.85MB), cpu: ?, memory: ?, network: ?}
+     │   CPU: 375.00ms (15.94%), Scheduled: 2.40s (22.81%), Blocked: 0.00ns (0.00%), Output: 880113 rows (41.97MB)
+     │   Input avg.: 12780.67 rows, Input std.dev.: 37.65%
+     │   count_33 := count(*)
+     │   sum_34 := sum(expr_12)
+     │   sum_35 := sum(expr_13)
+     │   count_if_36 := count_if(is_win)
+     └─ ScanProject[table = lake:shooter.fact_match_players$data@3906102264901134756]
+            Layout: [is_win:boolean, expr_12:bigint, expr_13:bigint, user_id_7:bigint, gid_14:date]
+            Estimates: {rows: 1150260 (37.30MB), cpu: 32.91M, memory: 0B, network: 0B}/{rows: 1150260 (37.30MB), cpu: 37.30M, memory: 0B, network: 0B}
+            CPU: 177.00ms (7.53%), Scheduled: 983.00ms (9.33%), Blocked: 0.00ns (0.00%), Output: 1150260 rows (37.30MB)
+            Input avg.: 12780.67 rows, Input std.dev.: 37.65%
+            expr_12 := CAST(kills AS bigint)
+            expr_13 := CAST(deaths AS bigint)
+            gid_14 := CAST(match_started_at AS date)
+            is_win := 9:is_win:boolean
+            match_started_at := 3:match_started_at:timestamp(6)
+            deaths := 6:deaths:integer
+            kills := 5:kills:integer
+            user_id_7 := 2:user_id:bigint
+            Input: 1150260 rows (32.91MB), Filtered: 0.00%, Physical input: 11.51MB, Physical input time: 27.02ms, Splits: 90, Splits generation wait time: 185.96ms
+
+ Fragment 5 [SOURCE]
+     CPU: 137.94ms, Scheduled: 491.75ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 20410 rows (577.94kB); per task: avg.: 20410.00 std.dev.: 0.00, Output: 19347 rows (510.13kB)
+     Peak Memory: 403.43kB, Tasks count: 1; per task: max: 538.91kB
+     Output layout: [user_id_18, gid_23, sum_37]
+     Output partitioning: HASH [user_id_18, gid_23]
+     Aggregate[type = PARTIAL, keys = [user_id_18, gid_23]]
+     │   Layout: [user_id_18:bigint, gid_23:date, sum_37:varbinary]
+     │   CPU: 24.00ms (1.02%), Scheduled: 107.00ms (1.02%), Blocked: 0.00ns (0.00%), Output: 19347 rows (510.13kB)
+     │   Input avg.: 215.86 rows, Input std.dev.: 38.74%
+     │   sum_37 := sum(amount_usd)
+     └─ ScanFilterProject[table = lake:shooter.fact_payments$data@9214965495146836157, filterPredicate = (is_refunded = boolean 'false')]
+            Layout: [amount_usd:decimal(12,2), user_id_18:bigint, gid_23:date]
+            Estimates: {rows: 20410 (458.43kB), cpu: 578.02k, memory: 0B, network: 0B}/{rows: ? (?), cpu: 578.02k, memory: 0B, network: 0B}/{rows: ? (?), cpu: ?, memory: 0B, network: 0B}
+            CPU: 112.00ms (4.76%), Scheduled: 372.00ms (3.53%), Blocked: 0.00ns (0.00%), Output: 19427 rows (436.35kB)
+            Input avg.: 226.78 rows, Input std.dev.: 38.34%
+            gid_23 := CAST(paid_at AS date)
+            is_refunded := 6:is_refunded:boolean
+            user_id_18 := 2:user_id:bigint
+            amount_usd := 4:amount_usd:decimal(12,2)
+            paid_at := 3:paid_at:timestamp(6)
+            Input: 20410 rows (577.94kB), Filtered: 4.82%, Physical input: 510.85kB, Physical input time: 24.86ms, Splits: 90, Splits generation wait time: 196.49ms
+
+
+(1 row)

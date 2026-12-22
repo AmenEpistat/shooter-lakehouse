@@ -1,0 +1,133 @@
+ data_files | total_rows | size_gb | avg_file_mb
+------------+------------+---------+-------------
+        798 |  186469126 |   9.986 |       12.51
+(1 row)
+        committed_at         |     snapshot_id     | operation
+-----------------------------+---------------------+-----------
+ 2026-12-21 19:07:26.944 UTC | 2742999389883404521 | append
+ 2026-12-21 19:07:25.318 UTC | 7391047384642918593 | append
+ 2026-12-21 19:07:23.193 UTC | 8500389624599760539 | append
+ 2026-12-21 19:07:21.016 UTC | 5316595692700855953 | append
+ 2026-12-21 19:07:18.856 UTC | 1839705344848123950 | append
+ 2026-12-21 19:07:16.866 UTC | 1628878661583792921 | append
+ 2026-12-21 19:07:14.663 UTC | 1677963074903122921 | append
+ 2026-12-21 19:07:12.425 UTC | 2531934048040116381 | append
+ 2026-12-21 19:07:10.260 UTC |  311823167389194915 | append
+ 2026-12-21 19:07:08.112 UTC | 3439112831232493081 | append
+(10 rows)
+                                                           path                                                            | length | partition_spec_id |  added_snapshot_id  | added_data_files_count | added_rows_count | existing_data_files_count | existing_rows_count | deleted_data_files_count | deleted_rows_count |                                     partition_summaries
+---------------------------------------------------------------------------------------------------------------------------+--------+-------------------+---------------------+------------------------+------------------+---------------------------+---------------------+--------------------------+--------------------+---------------------------------------------------------------------------------------------
+ s3://warehouse/shooter/fact_events-2f3f32fbc82e41008b5713209a463d4c/metadata/27c538d0-f09a-427b-9630-344c268ea5b2-m0.avro |   5213 |                 0 | 2742999389883404521 |                      1 |           149510 |                         0 |                   0 |                        0 |                  0 | [{contains_null=false, contains_nan=false, lower_bound=2026-10-29, upper_bound=2026-10-29}]
+ s3://warehouse/shooter/fact_events-2f3f32fbc82e41008b5713209a463d4c/metadata/cf2d34f9-bfca-4022-8389-79af76612c22-m0.avro |   5213 |                 0 | 7391047384642918593 |                      1 |           250000 |                         0 |                   0 |                        0 |                  0 | [{contains_null=false, contains_nan=false, lower_bound=2026-10-29, upper_bound=2026-10-29}]
+ s3://warehouse/shooter/fact_events-2f3f32fbc82e41008b5713209a463d4c/metadata/cd5f0905-7592-4a8f-85ba-a9c2b3b569cf-m0.avro |   5219 |                 0 | 8500389624599760539 |                      1 |           250000 |                         0 |                   0 |                        0 |                  0 | [{contains_null=false, contains_nan=false, lower_bound=2026-10-29, upper_bound=2026-10-29}]
+ s3://warehouse/shooter/fact_events-2f3f32fbc82e41008b5713209a463d4c/metadata/a50bcbe4-8b9a-42cb-9bbb-036f88578309-m0.avro |   5216 |                 0 | 5316595692700855953 |                      1 |           250000 |                         0 |                   0 |                        0 |                  0 | [{contains_null=false, contains_nan=false, lower_bound=2026-10-29, upper_bound=2026-10-29}]
+ s3://warehouse/shooter/fact_events-2f3f32fbc82e41008b5713209a463d4c/metadata/06944ab7-b9ef-483e-987c-f1ec49166b1c-m0.avro |   5215 |                 0 | 1839705344848123950 |                      1 |           250000 |                         0 |                   0 |                        0 |                  0 | [{contains_null=false, contains_nan=false, lower_bound=2026-10-29, upper_bound=2026-10-29}]
+(5 rows)
+         partition         | record_count | file_count | total_size |                                                                                                                                                                                                                                                                          data
+---------------------------+--------------+------------+------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {event_ts_day=2026-10-26} |      3114001 |         13 |  167457338 | {event_id={min=e086-000000-0000, max=e086-000012-0115, null_count=0, nan_count=NULL}, event_ts={min=2026-10-26 10:00:00.003958, max=2026-10-26 23:54:52.725445, null_count=0, nan_count=NULL}, user_id={min=2, max=99996, null_count=0, nan_count=NULL}, session_id={min=s086-0000000, max=s086-0019378, null_count=0, nan_count=NULL}, event_name={min=aim_update, max=tutorial_step, null_count=0, nan_count=NULL}, app_version={min=1.4.0, max=1.4.0, null_count=0, nan_count=NULL}, platform={min=mobile, max=xbox, null_count=0, nan_count=NULL}}
+ {event_ts_day=2026-10-25} |      3073267 |         13 |  165245999 | {event_id={min=e085-000000-0000, max=e085-000012-0074, null_count=0, nan_count=NULL}, event_ts={min=2026-10-25 10:00:00.000932, max=2026-10-25 23:54:56.779376, null_count=0, nan_count=NULL}, user_id={min=5, max=100000, null_count=0, nan_count=NULL}, session_id={min=s085-0000000, max=s085-0019119, null_count=0, nan_count=NULL}, event_name={min=aim_update, max=tutorial_step, null_count=0, nan_count=NULL}, app_version={min=1.4.0, max=1.4.0, null_count=0, nan_count=NULL}, platform={min=mobile, max=xbox, null_count=0, nan_count=NULL}}
+ {event_ts_day=2026-10-24} |      3071714 |         13 |  165178438 | {event_id={min=e084-000000-0000, max=e084-000012-0072, null_count=0, nan_count=NULL}, event_ts={min=2026-10-24 10:00:00.000874, max=2026-10-24 23:54:53.458469, null_count=0, nan_count=NULL}, user_id={min=9, max=99984, null_count=0, nan_count=NULL}, session_id={min=s084-0000000, max=s084-0019111, null_count=0, nan_count=NULL}, event_name={min=aim_update, max=tutorial_step, null_count=0, nan_count=NULL}, app_version={min=1.4.0, max=1.4.0, null_count=0, nan_count=NULL}, platform={min=mobile, max=xbox, null_count=0, nan_count=NULL}}
+ {event_ts_day=2026-10-23} |      3014372 |         13 |  161900559 | {event_id={min=e083-000000-0000, max=e083-000012-0015, null_count=0, nan_count=NULL}, event_ts={min=2026-10-23 10:00:00.018293, max=2026-10-23 23:54:44.753276, null_count=0, nan_count=NULL}, user_id={min=3, max=99984, null_count=0, nan_count=NULL}, session_id={min=s083-0000000, max=s083-0018752, null_count=0, nan_count=NULL}, event_name={min=aim_update, max=tutorial_step, null_count=0, nan_count=NULL}, app_version={min=1.3.0, max=1.3.0, null_count=0, nan_count=NULL}, platform={min=mobile, max=xbox, null_count=0, nan_count=NULL}}
+ {event_ts_day=2026-10-29} |      3149510 |         13 |  169443090 | {event_id={min=e089-000000-0000, max=e089-000012-014:, null_count=0, nan_count=NULL}, event_ts={min=2026-10-29 10:00:00.008354, max=2026-10-29 23:54:32.424072, null_count=0, nan_count=NULL}, user_id={min=14, max=99990, null_count=0, nan_count=NULL}, session_id={min=s089-0000000, max=s089-0019616, null_count=0, nan_count=NULL}, event_name={min=aim_update, max=tutorial_step, null_count=0, nan_count=NULL}, app_version={min=1.4.0, max=1.4.0, null_count=0, nan_count=NULL}, platform={min=mobile, max=xbox, null_count=0, nan_count=NULL}}
+(5 rows)
+                                                                                      Query Plan
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 477
+ Queued: 1.57ms, Analysis: 38.92ms, Planning: 473.86ms, Execution: 797.04ms
+ Fragment 1 [SINGLE]
+     CPU: 1.62ms, Scheduled: 6.03ms, Blocked 922.65ms (Input: 736.25ms, Output: 0.00ns), Input: 13 rows (117B); per task: avg.: 13.00 std.dev.: 0.00, Output: 1 row (9B)
+     Peak Memory: 304B, Tasks count: 1; per task: max: 304B
+     Output layout: [sum]
+     Output partitioning: SINGLE []
+     Aggregate[type = FINAL]
+     │   Layout: [sum:bigint]
+     │   Estimates: {rows: 1 (9B), cpu: 27.03M, memory: 9B, network: 0B}
+     │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 1 row (9B)
+     │   Input avg.: 13.00 rows, Input std.dev.: 0.00%
+     │   sum := sum(sum_0)
+     └─ LocalExchange[partitioning = SINGLE]
+        │   Layout: [sum_0:bigint]
+        │   Estimates: {rows: 3149510 (27.03MB), cpu: 0, memory: 0B, network: 0B}
+        │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 186.00ms (20.17%), Output: 13 rows (117B)
+        │   Input avg.: 3.25 rows, Input std.dev.: 70.08%
+        └─ RemoteSource[sourceFragmentIds = [2]]
+               Layout: [sum_0:bigint]
+               CPU: 0.00ns (0.00%), Scheduled: 1.00ms (0.10%), Blocked: 736.00ms (79.83%), Output: 13 rows (117B)
+               Input avg.: 3.25 rows, Input std.dev.: 70.08%
+
+ Fragment 2 [SOURCE]
+     CPU: 264.50ms, Scheduled: 1.00s, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 3149510 rows (60.45MB); per task: avg.: 3149510.00 std.dev.: 0.00, Output: 13 rows (117B)
+     Peak Memory: 640B, Tasks count: 1; per task: max: 640B
+     Output layout: [sum_0]
+     Output partitioning: SINGLE []
+     Aggregate[type = PARTIAL]
+     │   Layout: [sum_0:bigint]
+     │   Estimates: {rows: 3149510 (27.03MB), cpu: ?, memory: ?, network: ?}
+     │   CPU: 163.00ms (61.74%), Scheduled: 562.00ms (56.03%), Blocked: 0.00ns (0.00%), Output: 13 rows (117B)
+     │   Input avg.: 242270.00 rows, Input std.dev.: 11.05%
+     │   sum_0 := sum(expr)
+     └─ ScanProject[table = lake:shooter.fact_events$data@2742999389883404521 constraint on [event_ts]]
+            Layout: [expr:bigint]
+            Estimates: {rows: 3149510 (27.03MB), cpu: 17.81M, memory: 0B, network: 0B}/{rows: 3149510 (27.03MB), cpu: 27.03M, memory: 0B, network: 0B}
+            CPU: 101.00ms (38.26%), Scheduled: 440.00ms (43.87%), Blocked: 0.00ns (0.00%), Output: 3149510 rows (39.03MB)
+            Input avg.: 242270.00 rows, Input std.dev.: 11.05%
+            expr := length(event_name)
+            event_name := 5:event_name:varchar
+            2:event_ts:timestamp(6)
+                :: [[2026-10-29 00:00:00.000000, 2026-10-30 00:00:00.000000)]
+            Input: 3149510 rows (60.45MB), Filtered: 0.00%, Physical input: 1.64MB, Physical input time: 270.82ms, Splits: 13, Splits generation wait time: 35.57ms
+
+
+(1 row)
+                                                                                        Query Plan
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 477
+ Queued: 2.37ms, Analysis: 27.29ms, Planning: 1.06s, Execution: 5.55s
+ Fragment 1 [SINGLE]
+     CPU: 48.81ms, Scheduled: 146.11ms, Blocked 12.78s (Input: 9.72s, Output: 0.00ns), Input: 798 rows (7.01kB); per task: avg.: 798.00 std.dev.: 0.00, Output: 1 row (9B)
+     Peak Memory: 1.00kB, Tasks count: 1; per task: max: 1.00kB
+     Output layout: [sum]
+     Output partitioning: SINGLE []
+     Aggregate[type = FINAL]
+     │   Layout: [sum:bigint]
+     │   Estimates: {rows: 1 (9B), cpu: 1.56G, memory: 9B, network: 0B}
+     │   CPU: 6.00ms (0.15%), Scheduled: 9.00ms (0.04%), Blocked: 0.00ns (0.00%), Output: 1 row (9B)
+     │   Input avg.: 798.00 rows, Input std.dev.: 0.00%
+     │   sum := sum(sum_0)
+     └─ LocalExchange[partitioning = SINGLE]
+        │   Layout: [sum_0:bigint]
+        │   Estimates: {rows: 186469126 (1.56GB), cpu: 0, memory: 0B, network: 0B}
+        │   CPU: 10.00ms (0.25%), Scheduled: 27.00ms (0.12%), Blocked: 3.09s (24.12%), Output: 798 rows (7.01kB)
+        │   Input avg.: 199.50 rows, Input std.dev.: 17.67%
+        └─ RemoteSource[sourceFragmentIds = [2]]
+               Layout: [sum_0:bigint]
+               CPU: 18.00ms (0.45%), Scheduled: 53.00ms (0.23%), Blocked: 9.72s (75.88%), Output: 798 rows (7.01kB)
+               Input avg.: 199.50 rows, Input std.dev.: 17.67%
+
+ Fragment 2 [SOURCE]
+     CPU: 3.95s, Scheduled: 22.79s, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 186469126 rows (3.49GB); per task: avg.: 186469126.00 std.dev.: 0.00, Output: 798 rows (7.01kB)
+     Peak Memory: 580.32kB, Tasks count: 1; per task: max: 883.42kB
+     Output layout: [sum_0]
+     Output partitioning: SINGLE []
+     Aggregate[type = PARTIAL]
+     │   Layout: [sum_0:bigint]
+     │   Estimates: {rows: 186469126 (1.56GB), cpu: ?, memory: ?, network: ?}
+     │   CPU: 397.00ms (10.02%), Scheduled: 1.47s (6.45%), Blocked: 0.00ns (0.00%), Output: 798 rows (7.01kB)
+     │   Input avg.: 233670.58 rows, Input std.dev.: 21.77%
+     │   sum_0 := sum(expr)
+     └─ ScanProject[table = lake:shooter.fact_events$data@2742999389883404521]
+            Layout: [expr:bigint]
+            Estimates: {rows: 186469126 (1.56GB), cpu: 1.03G, memory: 0B, network: 0B}/{rows: 186469126 (1.56GB), cpu: 1.56G, memory: 0B, network: 0B}
+            CPU: 3.53s (89.12%), Scheduled: 21.17s (93.16%), Blocked: 0.00ns (0.00%), Output: 186469126 rows (2.26GB)
+            Input avg.: 233670.58 rows, Input std.dev.: 21.77%
+            expr := length(event_name)
+            event_name := 5:event_name:varchar
+            Input: 186469126 rows (3.49GB), Filtered: 0.00%, Physical input: 122.35MB, Physical input time: 14.72s, Splits: 798, Splits generation wait time: 984.31ms
+
+
+(1 row)
+  rows   | files |     checksum
+---------+-------+------------------
+ 3149510 |    13 | BDDE6CEEA928A205
+(1 row)
